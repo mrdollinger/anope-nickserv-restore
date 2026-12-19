@@ -1,0 +1,83 @@
+/*
+ * Add to modules.conf (Ubuntu package: /etc/anope/modules.conf; source build: <instdir>/conf/modules.conf)
+ *
+ * Every option is optional; the values shown are the defaults.
+ */
+module
+{
+	name = "ns_restore"
+
+	/* How long after services (re)link that reconnecting users are accepted. */
+	window = 5m
+
+	/* If services were down for longer than this, nobody is restored.
+	 * 0 = never restore (acts as an off switch). */
+	maxdowntime = 10m
+
+	/* IPv6 addresses are compared on this prefix length (48 to 128; anything else becomes 64). */
+	ipv6prefix = 64
+
+	/* yes = also skip any IP that had more than one user connected when the link dropped,
+	 * identified or not. Safer, but households with several devices will not be restored. */
+	strictsharedips = no
+
+	/* yes = also restore people who were IRC opers (+o) when the link dropped (netadmins etc.) */
+	restoreopers = no
+
+	/* yes = also restore accounts that are services opers */
+	restoreservicesopers = no
+
+	/* yes = remember the channels where each user had op/voice and give those back when the
+	 * restored user rejoins them (while the window is open). */
+	restorestatus = yes
+
+	/* Which channel status modes are remembered and restored, by Anope's names:
+	 * OP and VOICE, and optionally HALFOP, PROTECT (admin) and OWNER (founder). */
+	statusmodes = "OP VOICE"
+
+	/* yes = keep services running when the IRCd goes away and bring them back once it is accepting
+	 * connections again. Anope normally exits when the IRCd sends it an ERROR line; with this on that
+	 * ERROR is ignored (only on an established link) and Anope reconnects. If the IRCd is back and
+	 * services have still not relinked after reconnectgrace, services restart themselves in place.
+	 * Set options { retrywait = 10s } in services.conf as well: the default 60s is slow. */
+	autoreconnect = no
+
+	/* How often to check whether the IRCd accepts connections again. Timers only run when Anope's
+	 * main loop wakes up (options:readtimeout, 5s by default), so shorter values change little. */
+	reconnectprobe = 5s
+
+	/* After the IRCd is back, how long Anope gets to relink on its own before services restart. */
+	reconnectgrace = 20s
+
+	/* no = never restart services; only log that the IRCd is back (Anope's own retry still applies). */
+	reconnectrestart = yes
+
+	/* Exit if the IRCd has not come back after this long, so a supervisor or you notice. 0 = wait forever. */
+	reconnectgiveup = 0
+
+	/* In-place restarts allowed per reconnectrestartperiod (0 = no limit). Past the limit services stay up and
+	 * leave reconnecting to Anope's own retry, so a link that can never sync cannot restart services forever. */
+	reconnectmaxrestarts = 3
+	reconnectrestartperiod = 30m
+
+	/* Space separated account names that are never restored. */
+	exclude = ""
+
+	/* Addresses/ranges that are never restored. Put your bouncer and web-gateway
+	 * addresses here, otherwise everyone behind them looks like one IP. */
+	exemptips = "127.0.0.0/8 ::1/128"
+
+	/* State file. Relative names live in the services data directory
+	 * (Ubuntu package: /var/lib/anope/db; source build: <instdir>/data). An absolute path is also accepted. */
+	database = "ns_restore.db"
+
+	/* Rebuild warning. Space separated ACCOUNT names (not nicks) that NickServ messages when the
+	 * module needs rebuilding for the installed Anope and that has not happened. People on this list
+	 * are told when they are online and identified, and when they identify later, once per warning.
+	 * Empty = nobody is messaged (the warning is still written to the log). */
+	notify = ""
+
+	/* The flag file ns_restore-build.sh writes when a rebuild is due or has failed, and deletes
+	 * after a good build. Relative names live in the services data directory. */
+	rebuildflag = "ns_restore.needs-rebuild"
+}
