@@ -1,0 +1,6 @@
+/*
+ * Add to nickserv.conf (Ubuntu package: /etc/anope/nickserv.conf; source build: <instdir>/conf/nickserv.conf), next to the other SET commands.
+ * This enables the per-user opt-out:  /msg NickServ SET RESTORE OFF   (or ON)
+ */
+command { service = "NickServ"; name = "SET RESTORE"; command = "nickserv/set/restore"; }
+command { service = "NickServ"; name = "SASET RESTORE"; command = "nickserv/saset/restore"; permission = "nickserv/saset/restore"; }
